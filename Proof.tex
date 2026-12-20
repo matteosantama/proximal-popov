@@ -1,0 +1,770 @@
+% A self-contained manuscript. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{newpxtext,amsmath,newpxmath,microtype,tikz,booktabs}
+\usepackage{titlesec,fancyhdr,xcolor,hyperref,bookmark}
+\usepackage{array,multicol,fancyvrb}
+\definecolor{navy}{HTML}{123850}
+\definecolor{sea}{HTML}{006B70}
+\definecolor{clay}{HTML}{A24B1D}
+\definecolor{linecol}{HTML}{7C97A3}
+\usetikzlibrary{arrows.meta,calc}
+
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The proximal Popov method — Weak convergence for the sharp stepsize range}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setcounter{secnumdepth}{0}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\partnamehere}{Weak convergence}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}\textbf{THE PROXIMAL POPOV METHOD}}
+\fancyhead[R]{\footnotesize\sffamily\color{navy}\partnamehere}
+\fancyfoot[C]{\sffamily\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\LARGE\bfseries\color{navy}}{}{0em}{}
+\titleformat{\subsection}{\Large\bfseries\color{navy}}{}{0em}{}
+\titleformat{\subsubsection}{\large\bfseries\color{sea}}{}{0em}{}
+\titlespacing*{\section}{0pt}{0pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{1pt}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\hypertarget{the-proximal-popov-method}{%
+\section{The proximal Popov method}\label{the-proximal-popov-method}}
+
+{\large\color{sea}\bfseries Weak convergence for the sharp stepsize range \(0<\beta L<1/\sqrt3\)}
+
+We prove weak convergence of both sequences and square summability of their displacements in a real Hilbert space. The argument uses the supporting planes supplied by the two proximal calls and the geometry of chords on the graph of the field. Its one computer-assisted ingredient is a comparison of two quadratic forms. The appendix gives the certificate and its exact integer verification.
+
+\textbf{Background.} Popov introduced the method for saddle points [1]. In the projected past extragradient method of Gorbunov, Taylor and Gidel [2], the predictor uses the preceding field value and the corrector uses the new one. Taking \(g\) to be the indicator of a nonempty closed convex set gives those two projection updates, with a difference in initialization. Their predictor at index zero is set equal to the starting point. Here we compute it from an arbitrary previous query. Their analysis allows the field to be defined on the constraint set. We use a field on all of \(H\) because the proof evaluates it at auxiliary points that can lie outside the domain of \(g\).
+
+\hypertarget{theorem-and-geometry-of-the-endpoint}{%
+\subsection{1. Theorem and geometry of the endpoint}\label{theorem-and-geometry-of-the-endpoint}}
+
+Let \(H\) be a real Hilbert space. Suppose that \(g:H\to(-\infty,+\infty]\) is proper, lower semicontinuous and convex, and that \(F:H\to H\) is monotone and \(L\)-Lipschitz, with \(L>0\). Assume that the inclusion \[
+                 0\in\partial g(z)+F(z)
+\] has a solution. We use \(\operatorname{prox}_{\beta g}(a)\) for the unique minimizer of \(\beta g(w)+\|w-a\|^2/2\).
+
+\textbf{Theorem.} Choose arbitrary \(x_0,y_{-1}\in H\). For \(k\ge0\) let \[
+\begin{aligned}
+y_k     &=\operatorname{prox}_{\beta g}\bigl(x_k-\beta F(y_{k-1})\bigr),\\
+x_{k+1} &=\operatorname{prox}_{\beta g}\bigl(x_k-\beta F(y_k)\bigr).
+\end{aligned} \tag{1}
+\] If \(0<\beta L<1/\sqrt3\), both sequences are bounded and converge weakly to the same solution. Moreover, \[
+ \sum_{k=0}^{\infty}\left(
+ \|y_k-y_{k-1}\|^2+\|x_k-y_k\|^2+\|x_{k+1}-x_k\|^2
+ \right)<\infty .
+\] The endpoint cannot be included, even in the plane with \(g=0\).
+
+\textbf{Why a hexagon occurs.} Identify the plane with \(\mathbb C\) using its real inner product. Take \(F(w)=-\mathrm i Lw\), a clockwise quarter turn followed by scaling. At \(\beta L=1/\sqrt3\) put \(q=(1+\mathrm i\sqrt3)/2\) and set \[
+ x_k=q^k,\qquad y_k=(2-\bar q)x_k .
+\] These formulas prescribe \(x_0=1\) and \(y_{-1}=(2-\bar q)\bar q\). Indeed, \(\beta F(y_k)=(1-q)x_k\), so the corrector gives \(x_{k+1}=q x_k\) and the predictor gives \(y_k=2x_k-x_{k-1}\). The correctors traverse a regular unit hexagon. The predictors traverse another, rotated by \(30^\circ\) and enlarged by \(\sqrt3\).
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[text=navy, line cap=round,line join=round,>=Stealth]
+\begin{scope}[scale=1.06]
+\draw[clay!80,line width=.8pt,fill=clay!4] (30:1.73205)
+ \foreach \i in {1,...,5}{-- ({30+60*\i}:1.73205)} -- cycle;
+\draw[sea,line width=1pt,fill=sea!6] (0:1)
+ \foreach \i in {1,...,5}{-- ({60*\i}:1)} -- cycle;
+\foreach \i in {0,...,5}{
+ \fill[clay] ({30+60*\i}:1.73205) circle(1.7pt);
+ \fill[sea] ({60*\i}:1) circle(1.7pt);
+}
+\draw[sea,line width=1pt,->] (0:1) -- (60:1) node[below left=1pt,text=sea] {$x_1$};
+\draw[clay,line width=1pt,->] (0:1) node[left=6pt,yshift=-3pt,text=sea] {$x_0$} -- (30:1.73205) node[above right=-1pt,text=clay] {$y_0$};
+\node[clay,below right=-1pt] at (-30:1.73205) {$y_{-1}$};
+\fill[navy] (0,0) circle (1pt);
+\end{scope}
+\draw[linecol!55] (2.55,-1.68)--(2.55,1.68);
+\begin{scope}[shift={(3.45,-.97)},scale=2.38]
+\coordinate (O) at (0,0);
+\coordinate (X) at (1,0);
+\coordinate (Y) at (30:1.73205);
+\coordinate (C) at (60:1);
+\coordinate (P) at ($(X)!.5!(C)$);
+\draw[navy!55] (O)--(X);
+\draw[navy!60,dashed] (O)--(Y);
+\draw[navy!80,line width=.45pt] ($(P)+(30:.075)$)--($(P)+(75:.106066)$)--($(P)+(120:.075)$);
+\draw[navy!70] (.30,0) arc[start angle=0,end angle=30,radius=.30];
+\node at (15:.468) {\small $30^\circ$};
+\draw[sea,->,line width=1.15pt] (X)--(C);
+\draw[clay,->,line width=1.15pt] (X)--(Y);
+\fill[navy] (O) circle(.65pt) node[below] {$0$};
+\fill[sea] (X) circle(.8pt) node[below] {$x_0$};
+\node[sea,above] at (C) {$x_1$};
+\node[clay,above] at (Y) {$y_0$};
+\node[sea] at (.37,.55) {\small $-\beta F(y_0)$};
+\node[clay] at (1.545,.275) {\small $-\beta F(y_{-1})$};
+\end{scope}
+\end{tikzpicture}
+
+\par{\small\color{navy}\itshape The two regular hexagons at the endpoint. Both arrows start at the same corrector.\par}\end{minipage}\par\smallskip
+
+On this motion the step from \(x_k\) to \(x_{k+1}\) is perpendicular to the radius through \(y_k\). Every field chord attains equality in both monotonicity and the critical Lipschitz bound. This suggests looking for a lower bound proportional to \(1-3\beta^2L^2\).
+
+\hypertarget{what-the-proximal-steps-give}{%
+\subsection{2. What the proximal steps give}\label{what-the-proximal-steps-give}}
+
+Absorb the stepsize into \(h=\beta g\) and \(f=\beta F\), and put \(t=\beta L\). Both calls in (1) start at \(x_k\). They supply supporting slopes at two different points, \[
+\begin{aligned}
+ p_k &= x_k-y_k-f(y_{k-1}) \in \partial h(y_k),\\
+ n_k &= x_k-x_{k+1}-f(y_k) \in \partial h(x_{k+1}).
+\end{aligned}
+\] The gap from a supporting plane of slope \(p\) at \(a\) to the graph at \(b\) is \[
+ G(a,p;b)=h(b)-h(a)-\langle p,b-a\rangle.
+\] It is nonnegative when \(p\in\partial h(a)\). We will also use the formula for proposed slopes, in which case it can have either sign.
+
+\textbf{Distance and work.} For a solution \(z\) put \(D_k(z)=\|x_k-z\|^2/2\). Separate the part of the distance decrease that is independent of \(z\) by defining \[
+ W_k=\tfrac12\|x_{k+1}-x_k\|^2+
+ \langle f(y_k),x_{k+1}-y_k\rangle+h(x_{k+1})-h(y_k).
+\] Expanding the squared distance and inserting \(n_k\) gives \[
+\begin{aligned}
+ D_k(z)-D_{k+1}(z)-W_k
+     &=G(x_{k+1},n_k;z)+s_k(z),\\
+ s_k(z)&=h(y_k)-h(z)+\langle f(y_k),y_k-z\rangle\ge0.
+\end{aligned} \tag{2}
+\] Indeed \(s_k(z)\) is the sum of \(G(z,-f(z);y_k)\) and the monotonicity product between \(y_k\) and \(z\).
+
+At the predictor, put \(\delta_k=f(y_k)-f(y_{k-1})\). Completing the square gives \[
+\begin{aligned}
+ W_k={}&G(y_k,p_k;x_{k+1})+\tfrac12\|x_k-y_k\|^2\\
+       &+\tfrac12\|x_{k+1}-y_k+\delta_k\|^2-\tfrac12\|\delta_k\|^2 .
+\end{aligned} \tag{3}
+\] Thus the only possible loss in this estimate comes from the change in the field answer. Nonexpansiveness of the proximal map, applied to the two inputs at the same step, gives \[
+ \|x_{k+1}-y_k\|\le\|\delta_k\|\le t\|y_k-y_{k-1}\|. \tag{4}
+\]
+
+Equations (2)--(4) reduce the problem to square summability of the predictor steps. The difficulty is that (3) alone allows a loss at every step. Convexity lets us test each supporting plane against \emph{all} the other points, including points reached several steps later. We use that freedom in one comparison summed over a list.
+
+\hypertarget{the-comparison-on-a-finite-list}{%
+\subsection{3. The comparison on a finite list}\label{the-comparison-on-a-finite-list}}
+
+Use a list indexed modulo an arbitrary positive integer \(p\). This convention lets us shift a sum without end terms. No periodicity of the trajectory in (1) is assumed.
+
+Choose arbitrary \(x_k,y_k\) on the list, with \(y_k,x_{k+1}\in\operatorname{dom}h\). Write \(v_k=f(y_k)\). Compute \(p_k,n_k,W_k\) by the formulas above using the cyclic predecessors. The computed slopes need not be subgradients. Label the two outputs and their proposed slopes by \[
+ (Z_k^0,P_k^0)=(y_k,p_k),\qquad (Z_k^1,P_k^1)=(x_{k+1},n_k).
+\] A comparison from label \(a\) to label \(b\) at displacement \(j\) tests the plane at \(Z_k^a\) against \(Z_{k+j}^b\).
+
+\textbf{Cyclic comparison.} There are fixed nonnegative weights \(w_{abj}\), zero for \(|j|>20\), such that \[
+ \sum_{a,b,j}(b-a)w_{abj}=1 \tag{5}
+\] and \[
+\begin{aligned}
+ \mathcal A
+ &:=\sum_k W_k-
+   \sum_{k,a,b,j}w_{abj}\,G(Z_k^a,P_k^a;Z_{k+j}^b)\\
+ &\ge \tfrac38(1-3t^2)\sum_k\|y_k-y_{k-1}\|^2 .
+\end{aligned} \tag{6}
+\] The weights work for every length, dimension and field with \(t\le 1/\sqrt3\).
+
+\textbf{Why impose (5)?} Summing the height differences in any row gives \((b-a)\sum_k(h(x_{k+1})-h(y_k))\). Thus (5) cancels the heights exactly. What remains is the quadratic form \[
+\begin{aligned}
+ \mathcal A={}&\sum_k\left(\tfrac12\|x_{k+1}-x_k\|^2+
+                  \langle v_k,x_{k+1}-y_k\rangle\right)\\
+ &-\sum_{k,a,b,j}w_{abj}
+       \langle P_k^a,Z_k^a-Z_{k+j}^b\rangle .
+\end{aligned} \tag{7}
+\] The expression in (7) makes sense even for independently chosen \(x,y,v\). The role of convexity is to ensure that on genuine steps the gaps subtracted in (6) have the right sign.
+
+\hypertarget{chords-and-auxiliary-points}{%
+\subsubsection{3.1. Chords and auxiliary points}\label{chords-and-auxiliary-points}}
+
+For a chord with input difference \(d\) and answer difference \(b\), the two useful inequalities are \[
+ \|d\|^2-3\|b\|^2\ge(1-3t^2)\|d\|^2,
+ \qquad 2\langle d,b\rangle\ge0. \tag{8}
+\] These hold when the answers come from \(f\). The first measures how far the chord is from attaining the critical Lipschitz bound. The second measures the component of the answer difference along the chord.
+
+Many chords can meet at one point. All of them must use the \textbf{same} answer there. To retain this information, join the predictors and some auxiliary points by a finite graph. Give each vertex a position and a proposed answer. At predictor vertices these pairs are fixed as \((y_k,v_k)\). At auxiliary vertices both entries are free.
+
+For each edge \(e\) write \(d_e,b_e\) for the differences of positions and proposed answers across it, with the same orientation. Give it nonnegative weights \(\alpha_e,\gamma_e\), at least one positive. Sum \[
+ \mathcal S=\sum_e\left[
+ \alpha_e(\|d_e\|^2-3\|b_e\|^2)+2\gamma_e\langle d_e,b_e\rangle
+ \right].
+\] Choose the auxiliary entries so that the first variation of \(\mathcal S\) in every free variable vanishes. At each free vertex the equations are \[
+ \sum_{e}(\alpha_e d_e+\gamma_e b_e)=0,\qquad
+ \sum_{e}(\gamma_e d_e-3\alpha_e b_e)=0, \tag{9}
+\] where incident differences point from the neighbor to that vertex.
+
+There is a unique such choice if every vertex is connected to a predictor. Set all prescribed pairs to zero in the homogeneous system. Pair the first equation with the position and the second with the negative of the answer. Sum over vertices. The mixed terms cancel, leaving \[
+                 \sum_e\alpha_e(\|d_e\|^2+3\|b_e\|^2)=0 .
+\] All differences on edges with \(\alpha_e>0\) vanish. The remaining equations are the ordinary weighted averaging equations for each entry with weights \(\gamma_e\). Pairing each with its own entry forces the remaining differences to vanish. Connectivity proves uniqueness. The system is a finite square scalar matrix acting on vectors in \(H\), so scalar invertibility gives existence in any Hilbert space.
+
+Write \(\Phi(y,v)\) for the stationary value. It is quadratic since (9) is linear.
+
+\par\penalty-300\textbf{Why stationarity helps.} Keep the stationary positions and replace every proposed auxiliary answer by the actual field value there. This uses the assumption that \(F\) is defined everywhere. If the changes are \(\eta\) and the predictors already have their true answers, the change in \(\mathcal S\) is exactly \[
+                  -3\sum_e\alpha_e\|\Delta_e\eta\|^2\le0,
+\] where \(\Delta_e\eta\) is the difference across the edge. The linear term vanishes by (9). Now (8) applies simultaneously on all edges. In particular, \[
+             \Phi(y,f(y))\ge(1-3t^2)\sum_e\alpha_e\|d_e\|^2 . \tag{10}
+\]
+
+\hypertarget{the-one-certified-comparison}{%
+\subsubsection{3.2. The one certified comparison}\label{the-one-certified-comparison}}
+
+The appendix supplies weights satisfying (5) and a graph as above for which \[
+              \boxed{\mathcal A(x,y,v)\ge\Phi(y,v)} \tag{11}
+\] on \textbf{arbitrary} cyclic lists \(x,y,v\). This is the computer-assisted inequality. Its proof is independent of the field and the convex function. The weights and graph were found by search. The appendix specifies them exactly and verifies them without any search or numerical tolerance.
+
+Here is the feature of the graph needed to extract a strict bound from (10). For each \(k\) a path of edges with positive \(\alpha_e\) joins \(y_k\) to \(y_{k+1}\). The first two edges have weights at least \(6/5\) and \(2\). The second part offers a direct edge of weight at least \(1/6\) and a detour with weights at least \(11/10\) and \(7/5\). These edges are counted separately for each \(k\).
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[text=navy, line cap=round, line join=round]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (4,0);
+\coordinate (D) at (6,1.25);
+\coordinate (E) at (8,0);
+\draw[sea,line width=1.1pt] (A)--node[above] {$\frac65$}(B)--node[above] {$2$}(C);
+\draw[sea,line width=1.1pt] (C)--node[below] {$\frac16$}(E);
+\draw[clay,line width=1.1pt] (C)--node[above left=1pt] {$\frac{11}{10}$}(D)--node[above right=1pt] {$\frac75$}(E);
+\foreach \p in {A,E} \fill[sea] (\p) circle (2.6pt);
+\foreach \p in {B,C,D} \draw[navy,fill=white,line width=.8pt] (\p) circle (2.1pt);
+\node[left=4pt,sea] at (A) {$y_k$};
+\node[right=4pt,sea] at (E) {$y_{k+1}$};
+\node[below=2pt] at (B) {\footnotesize $30$};
+\node[below=2pt] at (C) {\footnotesize $24$};
+\node[above=2pt] at (D) {\footnotesize $31$};
+\end{tikzpicture}
+
+\par{\small\color{navy}\itshape Five edges joining successive predictors. Fractions give lower bounds on weights. Open circles carry the auxiliary labels from the appendix.\par}\end{minipage}\par\smallskip
+
+Two successive edges of weights \(a,b\) control their total chord with weight \(ab/(a+b)\), by completing the square at the common point. Parallel weights add. Each part therefore controls its chord with weight at least \(3/4\), and the two parts together give \(3/8\). Summing over \(k\) proves \[
+              \sum_e\alpha_e\|d_e\|^2\ge
+              \tfrac38\sum_k\|y_k-y_{k-1}\|^2 .
+\] Equations (10) and (11) yield (6).
+
+\hypertarget{returning-to-the-actual-iteration}{%
+\subsection{4. Returning to the actual iteration}\label{returning-to-the-actual-iteration}}
+
+Fix a solution \(z\) and put \(c=3(1-3t^2)/8>0\). Closing an arbitrary trajectory into a cycle could introduce a large final error. We first close a run that stays at \(z\) after finitely many steps, then approximate every finite prefix of the original run by such runs.
+
+\hypertarget{if-the-iteration-reaches-the-solution-and-stays-there}{%
+\subsubsection{4.1. If the iteration reaches the solution and stays there}\label{if-the-iteration-reaches-the-solution-and-stays-there}}
+
+First suppose \(x_k=y_k=z\) for every \(k\ge K\). Form a cyclic list of the output pairs \((y_k,x_{k+1})\) for \(0\le k<K+21\). The last 21 pairs are copies of \((z,z)\), enough to accommodate every displacement in the support rows. Thus the predecessor used at the first step of the comparison is the solution. The original initial data still determine the actual first outputs.
+
+Only the two computed slopes at step zero can differ from genuine supporting slopes. Their changes, cyclic minus actual, are \[
+ -\bigl(x_0-z-f(y_{-1})+f(z)\bigr),\qquad -(x_0-z).
+\] For \(a=0,1\) define the two finite sums of chords \[
+ C_a=\sum_{b,j}w_{abj}(Z_0^a-Z_j^b),
+\] taking \(Z_j^b=z\) for \(j<0\). These sums make sense for any run and use only a fixed initial segment. Define \[
+ B=\langle x_0-z-f(y_{-1})+f(z),C_0\rangle+
+   \langle x_0-z,x_1-z+C_1\rangle .
+\]
+
+The cyclic value of \(W_0\) differs from the true one by \[
+ \tfrac12\|x_1-z\|^2-\tfrac12\|x_1-x_0\|^2
+       =\langle x_0-z,x_1-z\rangle-D_0(z).
+\] The two slope changes contribute the two chord pairings in \(B\) to (6). All gaps computed with the true slopes are nonnegative, including those crossing the cut. Consequently \[
+ \mathcal A\le\sum_{k\ge0} W_k+B-D_0(z)
+              \le B-\sum_{k\ge0}s_k(z),
+\] where the second inequality telescopes (2). The first cyclic predictor difference is \(y_0-z\). We obtain \[
+ c\left(\|y_0-z\|^2+\sum_{k\ge1}\|y_k-y_{k-1}\|^2\right)
+       +\sum_{k\ge0}s_k(z)\le B . \tag{12}
+\] The entire cost of closing the list is thus a quantity determined near the start. Neither \(h(x_0)\) nor \(h(y_{-1})\) occurs.
+
+\hypertarget{making-the-solution-reachable}{%
+\subsubsection{4.2. Making the solution reachable}\label{making-the-solution-reachable}}
+
+We now remove the stopping assumption. For \(\epsilon>0\) replace \(h\) in both proximal calls by \[
+                 h_\epsilon(w)=h(w)+\epsilon\|w-z\|.
+\] This adds a ball of radius \(\epsilon\) to the subdifferential at \(z\). Since \(-f(z)\in\partial h(z)\), the new proximal map sends the whole closed ball of radius \(\epsilon\) about \(z-f(z)\) to \(z\). Thus whenever \[
+          \|x_k-z\|+t\|y_{k-1}-z\|<\epsilon, \tag{13}
+\] both outputs equal \(z\) and all subsequent outputs stay there.
+
+Every finite prefix depends continuously on \(\epsilon\ge0\). Indeed, for \(u=\operatorname{prox}_{h_\epsilon}(a)\) the subgradient sum rule gives \(a-u=p+\epsilon q\), with \(p\in\partial h(u)\) and \(q\in\partial\|\cdot-z\|(u)\), \(\|q\|\le1\). The norm term is continuous everywhere. Thus \(u=\operatorname{prox}_{h_\eta}(a+(\eta-\epsilon)q)\), and nonexpansiveness gives \[
+ \|\operatorname{prox}_{h_\epsilon}(a)-\operatorname{prox}_{h_\eta}(b)\|
+ \le\|a-b\|+|\epsilon-\eta|.
+\] In particular the initial quantity \(B_\epsilon\) varies continuously.
+
+Consider the set of positive \(\epsilon\) for which the run stops at \(z\) in finite time. By (13) it contains all sufficiently large parameters. It is open because any stopped run eventually satisfies (13) strictly.
+
+It is also closed relative to \((0,\infty)\). Suppose stopping parameters approach \(\epsilon>0\). At each such parameter \(\eta\), the term \(s_k(z)\) in (12) for the perturbed problem is at least \(\eta\|y_k^\eta-z\|\) by (2) for the original penalty. Thus, for every fixed \(N\), \[
+ \eta\sum_{k=0}^N\|y_k^\eta-z\|\le B_\eta .
+\] Pass to the limit and then let \(N\) increase. It follows that \(y_k^\epsilon\to z\), and (4) gives \(x_k^\epsilon\to z\). The run therefore enters (13) and stops. Connectedness proves finite stopping for every positive parameter.
+
+Finally discard the nonnegative \(s_k\) terms in (12), restrict the remaining sum to a finite prefix and let \(\epsilon\downarrow0\). Taking the supremum over prefixes yields \[
+ c\left(\|y_0-z\|^2+\sum_{k\ge1}\|y_k-y_{k-1}\|^2\right)\le B . \tag{14}
+\] This proves the desired summability. The actual first difference \(y_0-y_{-1}\) contributes just one finite term.
+
+\hypertarget{boundedness-and-weak-convergence}{%
+\subsection{5. Boundedness and weak convergence}\label{boundedness-and-weak-convergence}}
+
+We have \(\sum_k\|\delta_k\|^2<\infty\). For every solution \(z\), (2) and (3) show that \[
+ D_k(z)+\tfrac12\sum_{j\ge k}\|\delta_j\|^2
+\] decreases by at least \(\|x_k-y_k\|^2/2\) at each step. Hence \(D_k(z)\) has a limit, \((x_k)\) is bounded, and \(\sum_k\|x_k-y_k\|^2<\infty\). This also bounds \((y_k)\). Equation (4) and the triangle inequality give \(\sum_k\|x_{k+1}-x_k\|^2<\infty\).
+
+The predictor residual satisfies \[
+ p_k+f(y_k)=x_k-y_k+\delta_k\longrightarrow0
+ \quad\text{in norm}.
+\] Suppose a subsequence of \(y_k\) converges weakly to \(v\). Set \(w=\operatorname{prox}_h(v-f(v))\). By monotonicity of \(\partial h\) and \(f\), \[
+ \langle y_k-w,\ p_k+f(y_k)-(v-w-f(v)+f(w))\rangle\ge0 .
+\] Pass to the limit along this subsequence, using boundedness and strong convergence of the residual. We obtain \[
+ (1-t)\|v-w\|^2\le
+ \|v-w\|^2-\langle v-w,f(v)-f(w)\rangle\le0 .
+\] Thus \(v=w\) solves the inclusion. No weak continuity of \(F\) has been used.
+
+Since \(x_k-y_k\to0\), both sequences have the same weak cluster points. For two such points \(v_1,v_2\), the difference \(\|x_k-v_1\|^2-\|x_k-v_2\|^2\) has a limit and is affine in \(x_k\). Evaluating along the two subsequences gives the opposite values \(\pm\|v_1-v_2\|^2\). Thus \(v_1=v_2\). Every subsequence of a bounded sequence in a Hilbert space has a weakly convergent subsequence. Uniqueness now gives weak convergence of both full sequences. \(\square\)
+
+\subsection{References}
+
+{\small \noindent [1] L. D. Popov. \href{https://doi.org/10.1007/BF01141092}{A modification of the Arrow--Hurwicz method for search of saddle points}. \emph{Mathematical Notes 28, 845--848 (1980).}\par
+
+\noindent [2] E. Gorbunov, A. Taylor and G. Gidel. \href{https://arxiv.org/abs/2205.08446}{Last-Iterate Convergence of Optimistic Gradient Method for Monotone Variational Inequalities}. \emph{Advances in Neural Information Processing Systems 35 (2022).}\par}
+
+\clearpage\small\setlength{\parskip}{4pt plus 1pt minus 1pt}\renewcommand{\partnamehere}{Appendix \enspace / \enspace Exact verification}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\hypertarget{appendix.-the-quadratic-comparison}{%
+\section{Appendix. The quadratic comparison}\label{appendix.-the-quadratic-comparison}}
+
+This appendix proves (11). Its input consists of two tables of positive integer masses. Its output is a sign check for a single real polynomial on \([-2,2]\). Everything in the check is integer arithmetic, including the divisions with zero remainder. No eigenvalue approximation or sampling of the interval is used.
+
+\textbf{Reproduction.} The files \texttt{integers.txt} and \texttt{verify.py} in \texttt{certificate/} contain the data and a checker for Python 3.8 or later using only the standard library. From the project root run
+
+\begin{verbatim}
+python3 certificate/verify.py
+\end{verbatim}
+
+The final line on success reads ``All exact checks passed.'' The rest of the appendix explains what is verified and why it suffices.
+
+\hypertarget{a.1.-the-two-tables}{%
+\subsection{A.1. The two tables}\label{a.1.-the-two-tables}}
+
+The first line of the data file is \(432000000,\ 20,\ 219\) with whitespace separators. Put \(M=432000000\).
+
+\textbf{Supporting planes.} The next 20 rows have the form \((a,b,j,m)\). They specify \(w_{abj}=m/M\) in (7), with unlisted weights zero. Direct summation gives \(\sum(b-a)m=M\), as required by (5).
+
+\textbf{Field comparisons.} There is one terminal label \(0\) and 107 auxiliary labels, each copied at every position of the list. The pair at \((0,k)\) is \((y_k,v_k)\). Each of the remaining 219 rows \((i,j,l,b,m)\) puts an edge from \((i,k)\) to \((j,k+l)\) for every \(k\), with weight \[
+ (\alpha_e,\gamma_e)=\frac{99999965\,m}{10^{15}}
+ \begin{cases}
+ (1,0)& b=0,\\
+ (0,1)& b=1.
+ \end{cases}
+\] Two further comparisons between successive terminal pairs are specified in A.3. All indices in a cyclic list are taken modulo its length, retaining multiplicities. The graph on labels is connected, so following a path to label 0 connects each vertex to a terminal. The paths in §3.2 go from \((0,k)\) through \((30,k)\) to \((24,k)\) and then to \((0,k+1)\), directly and through \((31,k)\). The checker verifies all five weight bounds.
+
+\textbf{How the certificate was chosen.} The search varied the support comparisons and the graph together. The balance in (5) removes the function values. The hexagon in \S1 imposes equality in (11), which fixes the normalization in (A4). These conditions leave many choices. For example, one earlier comparison tested the supporting plane at \(x_{k+1}\) against \(y_{k+23}\). Adding a monotonicity comparison and adjusting the weights allowed us to remove that test and keep all support shifts within 20 steps.
+
+The added edge illustrates how the two tables interact. At index \(k\), auxiliary labels 44 and 68 have Lipschitz comparisons to \(y_{k+2}\) and \(y_{k+3}\), respectively. Label 44 at \(k\) is compared by monotonicity to label 68 at both \(k-9\) and \(k+7\), with equal weights. The corresponding predictors are \(y_{k-6}\) and \(y_{k+10}\), equally spaced about the index \(k+2\). Both comparisons use the same proposed answer at label 44. The search supplied the particular integer weights. The proof below verifies the final choice independently of how it was found.
+
+\hypertarget{a.2.-the-supporting-plane-matrix}{%
+\subsection{A.2. The supporting-plane matrix}\label{a.2.-the-supporting-plane-matrix}}
+
+Let \(U\) advance a list, \((Uy)_k=y_{k+1}\), and put \(S=U^{-1}=U^*\). List inner products sum over \(k\). Write \(u_k=x_{k+1}\) in this appendix, so \(x=Su\). In the algebra let \(s\) stand for \(U\), and let star reverse powers of \(s\). Set \[
+                X=s+s^{-1},\qquad Q=2-X .
+\] The symmetric operator \(U+U^*\) on the time indices has eigenvalues in \([-2,2]\) since \(U\) is orthogonal. A real polynomial in \(X\) that is nonnegative on this interval gives a positive semidefinite operator. The same holds for rational functions with strictly positive denominators. This uses only the finite-dimensional spectral theorem for a real symmetric matrix on the indices, even when the entries of a list belong to an infinite-dimensional space.
+
+Write \(m_{abj}=Mw_{abj}\) and collect the four families of rows as \[
+\begin{aligned}
+ A&=\sum_j[m_{00j}(1-s^j)+m_{01j}],&
+ B&=\sum_j m_{01j}s^j,\\
+ C&=\sum_j m_{10j}s^j,&
+ T&=M+\sum_j[m_{10j}+m_{11j}(1-s^j)].
+\end{aligned}
+\] Using \(\frac12\|u-Su\|^2=\langle u-Su,u\rangle\), (7) becomes \[
+\begin{aligned}
+ M\mathcal A={}&-M\langle v,y\rangle-
+ \langle Su-y-Sv,Ay-Bu\rangle\\
+ &-\langle Su-u-v,Tu-Cy\rangle .
+\end{aligned} \tag{A1}
+\] For the expansion define \[
+\begin{aligned}
+ E&=-sA-(1-s)C-B^*,& F_0&=sA-C-M,\\
+ Z&=T-sB,&
+ r&=sB+(1-s)T+[sB+(1-s)T]^* .
+\end{aligned}
+\] In the order \(y,v,u\) the matrix of \(2M\mathcal A\) is \[
+ K_0=\begin{pmatrix}
+ A+A^*&F_0^*&E^*\\
+ F_0&0&Z\\
+ E&Z^*&r
+ \end{pmatrix}.
+\] The integer rows give the simple last pivot \[
+        r=2M\left(\frac{41}{12}+\frac{43}{32}Q+
+                                      \frac{17}{32}Q^2\right)>0. \tag{A2}
+\]
+
+\hypertarget{a.3.-eliminating-the-free-vertices}{%
+\subsection{A.3. Eliminating the free vertices}\label{a.3.-eliminating-the-free-vertices}}
+
+Use the symbol \(J=\mathrm i\sqrt3\), so \(J^2=-3\). This encodes the two real entries of a vertex in a single vector. With the \textbf{bilinear} extension of the real inner product, an edge contributes \[
+ \operatorname{Re}\left[
+   (\alpha_e-J\gamma_e/3)\langle d_e+Jb_e,d_e+Jb_e\rangle
+ \right].
+\] The stationarity equations (9) are exactly the vanishing of the sum of the weighted complex differences at each free vertex.
+
+Let \(e_i\) be the coordinate vectors on the labels. For the second table, before the two extra comparisons, use the integer matrix \[
+ \mathsf G=\sum_{(i,j,l,b,m)}
+ g_{bm}(e_i-s^{-l}e_j)(e_i-s^l e_j)^{\mathsf T},\qquad
+ g_{0m}=3m,\quad g_{1m}=-Jm.
+\] The factor omitted here is \(99999965/(3\cdot10^{15})\). Let \(D\) be the determinant after deleting row and column 0, and let \(W=\det\mathsf G\). Reversal \(s\mapsto s^{-1}\) transposes the matrix, \textbf{without} conjugating \(J\). Thus both determinants are polynomials in \(X\) with coefficients in \(\mathbb Z[J]\). Indeed \(s^k+s^{-k}\) is generated by \(L_0=2,L_1=X,L_{k+1}=XL_k-L_{k-1}\).
+
+\textbf{The denominator never vanishes.} For \(-2\le X\le2\) take a root \(s\) of \(s+s^{-1}=X\), so \(|s|=1\). Set the terminal coordinate to zero. In the ordinary Hermitian product, the real part of the quadratic form of \((1+\mathrm i)\mathsf G\) is a sum of squared moduli \(|z_i-s^l z_j|^2\) with strictly positive weights. Vanishing propagates the terminal zero across the connected graph. This proves \(D\ne0\). In particular \(|D|^2\) is strictly positive throughout the interval. Substitution of the shift is therefore legitimate, using the adjugate and the real denominator \(|D|^2\).
+
+Solving the free equations gives the terminal coefficient by a Schur complement, \[
+ R_0(X)=\frac{99999965\,W}{3\cdot10^{15}D}.
+\] Write the final coefficient as \(R=\mathcal L-J\mathcal H/3\). Taking the real part on \(y+Jv\) gives the stationary form \[
+ \Phi=\langle y,\mathcal L y\rangle-3\langle v,\mathcal L v\rangle+
+                          2\langle v,\mathcal H y\rangle . \tag{A3}
+\]
+
+\textbf{Why the graph is normalized at \(X=1\).} The example in §1 has zero slopes and zero work. Its two field chord quantities vanish, and (A3) also vanishes since \(X=1\) on this hexagon, \(3\|v\|^2=\|y\|^2\) and \(\langle v,y\rangle=0\). A positive semidefinite difference must annihilate an equality vector. On the plane of the example \(s=q=(1+J)/2\), \(v=-Jy/3\) and \(u=(3+J)y/6\). The second row of the difference matrix thus forces \[
+ \mathcal H(1)+J\mathcal L(1)
+ =\frac{F_0(q)+Z(q)(3+J)/6}{2M}
+ =\frac{37}{40}+J\frac{57}{40}.
+\] The last equality follows by summing the support rows. A comparison on successive terminals contributes a multiple of \(Q\), and \(Q(1)=1\). We therefore take \[
+ R=R_0+Q\left(\frac{57}{40}-\frac{37J}{120}-R_0(1)\right). \tag{A4}
+\] The two coefficients of the parentheses in the basis \(1,-J/3\) are precisely the two extra edge weights. A.5 verifies that both are positive.
+
+\hypertarget{a.4.-why-a-single-determinant-suffices}{%
+\subsection{A.4. Why a single determinant suffices}\label{a.4.-why-a-single-determinant-suffices}}
+
+By (A1) and (A3) the matrix of \(2M(\mathcal A-\Phi)\) is \[
+ K=\begin{pmatrix}
+ A+A^*-2M\mathcal L&F_0^*-2M\mathcal H&E^*\\
+ F_0-2M\mathcal H&6M\mathcal L&Z\\
+ E&Z^*&r
+ \end{pmatrix}.
+\] Complete the square in \(u\) using (A2) and multiply the remaining matrix by \(r\). With \[
+ m=r(A+A^*)-E^*E,\qquad k=Z^*Z,\qquad N=rF_0-ZE
+\] the result is \[
+ H_2=\begin{pmatrix}
+ m-2Mr\mathcal L & N^*-2Mr\mathcal H\\
+ N-2Mr\mathcal H & 6Mr\mathcal L-k
+ \end{pmatrix},\qquad \det H_2=r\det K .
+\]
+
+The calculation below proves that for a strictly positive denominator \(\rho\), \[
+ \rho\det K=(2-X)^2(X-1)^2 P(X),\qquad P(X)>0
+       \quad(-2\le X\le2). \tag{A5}
+\] The two factors have geometric meaning. On constant lists \(X=2\). On the hexagons in §1, \(X=1\).
+
+For scalar \(X\) choose \(s\) of modulus one as above. The matrix \(H_2\) is now Hermitian. At \(X=1\) the second diagonal is positive since \[
+ r(1)=4572000000,\quad k(1)=3386529000000000000,\quad
+ \mathcal L(1)=57/40 .
+\] Where the determinant is positive this diagonal cannot vanish. By continuity it stays positive on \([-2,2)\), and the first diagonal there is nonnegative by the determinant inequality. Both diagonals are nonnegative at \(2\) by continuity.
+
+The two diagonals and determinant are real rational functions of \(X\). They remain positive semidefinite after substituting the shift, by A.2. Add \(\epsilon I\) to both diagonals. The new determinant is nonnegative and the second diagonal is invertible. All the blocks commute, so completing the square gives positivity of the resulting matrix. Let \(\epsilon\downarrow0\), divide by \(r\) and restore the square in \(u\). This proves (11) once (A5) is verified.
+
+\hypertarget{a.5.-the-exact-calculation}{%
+\subsection{A.5. The exact calculation}\label{a.5.-the-exact-calculation}}
+
+\textbf{Elimination.} The checker represents a Laurent polynomial by its integer coefficient pairs for \(1,J\). It computes \(W,D\) by eliminating one free label at a time. Each piece stores its interior determinant as denominator and this determinant times its remaining boundary matrix as numerator. Initially each edge is a piece of denominator one.
+
+To eliminate a label \(\ell\), collect the pieces containing it. Their already eliminated interiors are disjoint, so the joint interior determinant is the product \(d_*\) of the denominators. Write their summed boundary matrix as \(T_*/d_*\) and let \(p_*=(T_*)_{\ell\ell}\). The pivot \(p_*/d_*\) changes the determinant to \(p_*\). Replace those pieces by one with denominator \(p_*\) and numerator entries \[
+ \frac{p_*(T_*)_{ij}-(T_*)_{i\ell}(T_*)_{\ell j}}{d_*}.
+\] This is the Schur complement identity. Its numerator entries after division are bordered minors. The divisions are checked for zero remainder. The pivots are nonzero by the same grounded argument as in A.3 for principal submatrices. With only vertex 0 left, joining the remaining pieces gives \(W,D\) of respective degrees \(148,124\) in \(X\).
+
+\textbf{Normalization.} Initially put \[
+ a+Jb=99999965\,M W,\qquad c+Jd=3\cdot10^{15}D .
+\] These are polynomial coefficients local to this calculation. To implement (A4) set \[
+\begin{aligned}
+ t_0&=(c^2+3d^2)(1),\\
+ j&=171Mt_0-120(ac+3bd)(1),\\
+ l&=-37Mt_0-120(bc-ad)(1).
+\end{aligned}
+\] The two added weights are \(j/(120Mt_0)\) and \(-3l/(120Mt_0)\). Multiplication by \(10^{12}\) and rounding down gives \(44447\) and \(521248\), respectively. This verifies their positive signs. Simultaneously replace \[
+\begin{aligned}
+ a&\leftarrow120t_0 a+Q(jc-3ld),&
+ b&\leftarrow120t_0 b+Q(jd+lc),\\
+ c&\leftarrow120t_0 c,&d&\leftarrow120t_0 d .
+\end{aligned}
+\] Then \(MR=(a+Jb)/(c+Jd)\) and \(\rho=c^2+3d^2>0\).
+
+\textbf{Determinant.} Define \[
+ H_0=(A+A^*)k+rF_0^*F_0-F_0^*ZE-(F_0^*ZE)^* .
+\] The identity \(mk+N^*N=rH_0\) follows by expansion. Substituting \(M\mathcal L=(ac+3bd)/\rho\) and \(M\mathcal H=-3(bc-ad)/\rho\) into \(\det H_2\) gives \[
+\begin{aligned}
+ \rho\det K={}&-H_0\rho+2(3m+k)(ac+3bd)\\
+              &-6(N+N^*)(bc-ad)-12r(a^2+3b^2).
+\end{aligned}
+\] Exact division by \(Q^2(X-1)^2\) gives a real symmetric Laurent polynomial of degree 305 with zero remainder. Write it as \[
+ P(X)=h_0+\sum_{i=1}^{305}h_i L_i(X),\qquad h_0>0,
+\] using the recurrence in A.3.
+
+\textbf{Sign on the entire interval.} For each consecutive pair \(a_0,b_0\) in the table define \[
+ C(z)=(16+16z)^{305}P\left(\frac{a_0+b_0z}{16+16z}\right).
+\] Positive coefficients of \(C\) prove positivity on \([a_0/16,b_0/16]\). Indeed \(z\ge0\) covers the interval up to the right endpoint, where the leading coefficient gives the sign.
+
+The last column records the minimum, over \(0\le i\le305\), of \[
+ \left\lfloor\frac{10^{10}[z^i]C(z)}
+ {16^{305}h_0\binom{305}{i}}\right\rfloor .
+\]
+
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+$a_0$ & $b_0$ & Minimum & $a_0$ & $b_0$ & Minimum\\
+\midrule
+-32 & -28 & 121288  & 16 & 20 & 25153027026 \\
+-28 & -24 & 3002283  & 20 & 22 & 1749446849 \\
+-24 & -16 & 2756626  & 22 & 23 & 12680304 \\
+-16 & -8 & 2856175  & 23 & 24 & 1941547 \\
+-8 & 0 & 7096148  & 24 & 26 & 90919071 \\
+0 & 4 & 463067594  & 26 & 28 & 1202666 \\
+4 & 8 & 253911  & 28 & 30 & 945401 \\
+8 & 16 & 2119341406  & 30 & 32 & 143170 \\
+\bottomrule
+\end{tabular}\end{center}
+
+To compute these coefficients write \(P(X)=\sum_i c_i X^i\). Initialize \(V=c_{305}\) and \(G=1\). For \(i=304,\ldots,0\) first replace \(G\) by \(16(1+z)G\), then replace \(V\) by \((a_0+b_0z)V+c_iG\). At the end \(V=C\). This is Horner's rule with the denominators cleared.
+
+All 16 minima are positive and the intervals cover \([-2,2]\). This proves (A5), completing the verification of (11) and the theorem. \(\square\)
+
+\clearpage
+\normalsize\subsection{A.6. Integer data}
+The entries below reproduce \texttt{integers.txt}. Read each column from top to bottom, proceeding from left to right. The header is followed by 20 support rows and 219 edge rows as specified in A.1.
+\begingroup\setlength{\columnsep}{9pt}
+\setlength{\multicolsep}{2pt}
+\begin{multicols}{3}\raggedcolumns
+\begin{Verbatim}[fontsize=\scriptsize,baselinestretch=0.82]
+432000000 20 219
+0 0 -20 164688
+0 0 -8 2861118
+0 0 -7 4384686
+0 0 -1 165363702
+0 0 1 348574194
+0 1 0 1017000000
+0 1 1 459000000
+1 0 -19 671244
+1 0 -13 2600160
+1 0 -12 4626804
+1 0 -7 10518840
+1 0 -6 29414892
+1 0 -5 13669050
+1 0 -1 86564820
+1 0 0 641541278
+1 0 4 140530950
+1 0 5 74561274
+1 0 6 37478926
+1 0 17 1821762
+1 1 -1 1269000000
+24 31 0 0 11619595
+0 43 0 0 8392993
+0 24 -1 0 1726344
+0 30 0 0 12308930
+24 30 0 0 20514461
+1 2 0 1 613645500
+2 99 0 1 609894989
+3 99 0 1 601711386
+3 4 0 1 597615529
+4 5 0 1 597415239
+5 6 0 1 597685321
+6 7 0 1 597799139
+7 8 0 1 597804468
+8 9 0 1 597781408
+9 10 0 1 597767517
+10 11 0 1 597753511
+11 12 0 1 597756077
+12 13 0 1 597757994
+13 14 0 1 597764578
+14 15 0 1 597782907
+15 16 0 1 597812665
+16 17 0 1 597807108
+17 18 0 1 597688084
+18 19 0 1 597440834
+19 20 0 1 597632850
+20 21 0 1 601297833
+21 22 0 1 610615632
+22 23 0 1 614040783
+1 23 -1 1 427967592
+0 1 0 0 192187
+0 2 0 0 388243
+0 99 0 0 388440
+0 3 0 0 382271
+0 4 0 0 381414
+0 5 0 0 381557
+0 6 0 0 381694
+0 7 0 0 381726
+0 8 0 0 381713
+0 9 0 0 381701
+0 10 0 0 381693
+0 11 0 0 381692
+0 12 0 0 381692
+0 13 0 0 381696
+0 14 0 0 381703
+0 15 0 0 381717
+0 16 0 0 381726
+0 17 0 0 381693
+0 18 0 0 381564
+0 19 0 0 381435
+0 20 0 0 382212
+0 21 0 0 387633
+0 22 0 0 387579
+0 23 0 0 191853
+94 95 0 1 19868731
+70 94 0 1 19675622
+70 107 0 1 19267930
+107 115 0 1 24126008
+84 103 0 1 31721581
+62 84 0 1 31595220
+62 91 0 1 32289565
+54 91 0 1 31998060
+68 127 0 0 53033
+49 126 0 0 88967
+98 99 3 0 48068
+0 54 0 0 94703
+0 91 0 0 129812
+28 44 0 0 91995
+0 133 -3 0 35633
+64 68 0 0 98211
+29 45 0 0 119618
+50 66 0 0 191619
+0 134 -2 0 53851
+0 141 -2 0 67657
+27 49 0 0 142509
+80 118 4 0 6653
+0 85 -3 0 23920
+0 62 0 0 125348
+0 84 0 0 124395
+0 68 -3 0 148760
+0 139 -3 0 95448
+0 59 0 0 183066
+0 38 -3 0 113039
+0 39 0 0 121991
+0 40 -1 0 79943
+55 59 2 0 209707
+0 140 1 0 4565
+0 34 -3 0 101443
+0 37 -1 0 143965
+0 49 -3 0 199104
+57 70 0 0 168919
+44 124 0 0 62028
+0 75 -2 0 41435
+58 66 1 0 392592
+0 46 0 0 183147
+0 60 -1 0 87062
+0 58 0 0 140250
+0 44 -2 0 156757
+0 136 -2 0 10541
+42 46 2 0 211934
+0 45 -3 0 211634
+0 67 -2 0 34113
+93 94 0 0 173305
+0 41 -3 0 121683
+0 144 -1 0 87513
+95 96 0 0 173356
+72 91 -1 0 4125
+107 109 0 0 235915
+35 60 0 0 131245
+0 142 1 0 3380
+45 120 0 0 119458
+0 36 0 0 113015
+0 135 -2 0 13137
+21 47 -2 0 44505
+0 103 0 0 120710
+39 60 7 1 1547
+58 60 -6 1 3672
+27 38 1 1 5165740
+115 142 18 1 11273
+33 139 0 1 2859942
+37 42 0 1 5292760
+30 95 0 1 18987363
+54 142 0 1 219597
+36 58 -8 1 1754
+45 59 11 1 3182
+98 133 0 1 10943521
+30 103 0 1 31888249
+135 136 8 1 62444
+115 140 13 1 14519
+0 118 0 1 301618
+85 127 0 1 83061212
+41 136 0 1 551497
+75 144 0 1 3197397
+55 134 0 1 37872985
+123 134 0 1 54493652
+35 115 0 1 30680123
+46 49 -11 1 3717
+36 39 3 1 5428
+40 135 0 1 589423
+41 139 0 1 23359596
+33 141 0 1 14766181
+72 118 0 1 193348
+44 68 -9 1 935
+40 144 0 1 31106324
+85 126 0 1 47368059
+27 126 0 1 105658259
+66 66 6 1 4810
+32 34 0 1 1991126
+50 54 0 1 2164979
+32 76 0 1 19386191
+47 98 0 1 14677730
+34 141 2 1 1989658
+75 76 0 1 25250895
+64 120 0 1 36011156
+28 123 0 1 141281577
+42 67 0 1 35764747
+67 124 0 1 61734604
+28 124 0 1 131821765
+29 120 0 1 92241845
+45 59 -7 1 3182
+50 115 -12 1 35605
+91 140 0 1 186084
+46 49 7 1 3717
+47 55 0 1 9657105
+29 133 0 1 44326470
+64 127 0 1 96006201
+0 76 -2 0 42495
+0 31 -1 0 14892065
+63 82 0 1 43549999
+63 102 0 1 43818105
+48 102 0 1 44005023
+48 113 0 1 44208799
+79 113 0 1 44416358
+37 79 0 1 44083594
+0 82 -1 0 136745
+0 63 -1 0 137989
+0 102 -1 0 138647
+0 48 -1 0 139248
+0 113 -1 0 139945
+0 79 -1 0 140217
+65 89 0 1 49384524
+65 119 0 1 49317111
+90 119 0 1 49668710
+90 104 0 1 50039768
+81 104 0 1 50391293
+81 108 0 1 50638483
+38 108 0 1 50184018
+0 89 -3 0 106176
+0 65 -3 0 104692
+0 119 -3 0 105208
+0 90 -3 0 106007
+0 104 -3 0 106779
+0 81 -3 0 107477
+0 108 -3 0 107554
+93 96 0 1 37826899
+57 93 0 1 37455851
+57 109 0 1 37827111
+74 109 0 1 40643952
+40 74 0 1 41364733
+0 96 -1 0 162876
+0 93 -1 0 158102
+0 57 -1 0 157938
+0 109 -1 0 167488
+0 74 -1 0 112101
+61 80 0 1 28193450
+61 86 0 1 27854067
+41 86 0 1 28106121
+0 80 -3 0 115757
+0 61 -3 0 109025
+0 86 -3 0 109480
+24 82 0 1 43932809
+24 96 0 1 32358731
+24 89 -3 1 34759835
+24 80 -3 1 21207078
+35 50 6 1 295363
+32 36 2 0 176783
+33 39 2 0 207655
+31 72 18 1 5441
+31 43 -18 1 1212
+44 68 7 1 935
+\end{Verbatim}
+\end{multicols}
+\endgroup
+\end{document}
